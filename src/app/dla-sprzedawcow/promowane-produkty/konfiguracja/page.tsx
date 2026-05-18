@@ -195,7 +195,7 @@ export default function ConfiguratorPage() {
         </div>
 
         {/* Estimation */}
-        <div className="rounded-xl bg-[#E91E63]/5 border border-[#E91E63]/20 px-6 py-5">
+        <div className="rounded-xl bg-secondary border border-border px-6 py-5">
           <p className="text-sm text-muted-foreground mb-1">
             Szacowane kliknięcia/dzień
           </p>

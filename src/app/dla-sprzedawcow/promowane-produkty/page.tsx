@@ -37,7 +37,7 @@ export default function LandingPage() {
     <div className="mx-auto max-w-5xl px-6 py-16 md:py-24">
       {/* Hero */}
       <div className="text-center max-w-2xl mx-auto mb-20">
-        <p className="text-sm font-medium uppercase tracking-widest text-[#E91E63] mb-4">
+        <p className="text-sm font-medium uppercase tracking-widest text-muted-foreground mb-4">
           Nowość dla sprzedawców
         </p>
         <h1 className="text-4xl md:text-5xl font-bold text-foreground leading-tight mb-6">
@@ -62,8 +62,8 @@ export default function LandingPage() {
             key={title}
             className="bg-card rounded-xl border border-border p-8"
           >
-            <div className="inline-flex items-center justify-center size-12 rounded-lg bg-[#E91E63]/10 mb-5">
-              <Icon className="size-6 text-[#E91E63]" />
+            <div className="inline-flex items-center justify-center size-12 rounded-lg bg-muted mb-5">
+              <Icon className="size-6 text-foreground" />
             </div>
             <h2 className="text-base font-bold text-foreground mb-3">{title}</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">

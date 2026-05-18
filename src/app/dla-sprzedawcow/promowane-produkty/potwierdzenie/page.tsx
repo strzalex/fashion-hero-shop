@@ -21,8 +21,8 @@ export default function ConfirmationPage() {
 
   return (
     <div className="mx-auto max-w-lg px-6 py-16 md:py-28 text-center">
-      <div className="inline-flex items-center justify-center size-16 rounded-full bg-[#E91E63]/10 mb-8">
-        <CheckCircle2 className="size-8 text-[#E91E63]" />
+      <div className="inline-flex items-center justify-center size-16 rounded-full bg-muted mb-8">
+        <CheckCircle2 className="size-8 text-foreground" />
       </div>
 
       <h1 className="text-3xl font-bold text-foreground mb-4">
@@ -43,19 +43,19 @@ export default function ConfirmationPage() {
         </p>
         <ul className="space-y-3 text-sm text-foreground">
           <li className="flex gap-3">
-            <span className="mt-0.5 size-5 shrink-0 inline-flex items-center justify-center rounded-full bg-[#E91E63]/10 text-[#E91E63] text-xs font-bold">
+            <span className="mt-0.5 size-5 shrink-0 inline-flex items-center justify-center rounded-full bg-muted text-foreground text-xs font-bold">
               1
             </span>
             Analizujemy zainteresowanie ze strony sprzedawców.
           </li>
           <li className="flex gap-3">
-            <span className="mt-0.5 size-5 shrink-0 inline-flex items-center justify-center rounded-full bg-[#E91E63]/10 text-[#E91E63] text-xs font-bold">
+            <span className="mt-0.5 size-5 shrink-0 inline-flex items-center justify-center rounded-full bg-muted text-foreground text-xs font-bold">
               2
             </span>
             Uruchamiamy pilota z wybranymi sklepami z listy.
           </li>
           <li className="flex gap-3">
-            <span className="mt-0.5 size-5 shrink-0 inline-flex items-center justify-center rounded-full bg-[#E91E63]/10 text-[#E91E63] text-xs font-bold">
+            <span className="mt-0.5 size-5 shrink-0 inline-flex items-center justify-center rounded-full bg-muted text-foreground text-xs font-bold">
               3
             </span>
             Kontaktu&shy;jemy się mailowo z datą startu dla Twojego sklepu.
