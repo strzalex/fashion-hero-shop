@@ -8,6 +8,7 @@ import { CloseIcon } from "./icons";
 import { ColorSwatches } from "./color-swatches";
 import { SizeSelector } from "./size-selector";
 import { useCart } from "./cart-provider";
+import { PopularLowReturnBadge } from "./popular-low-return-badge";
 
 interface QuickViewModalProps {
   product: Product;
@@ -139,6 +140,8 @@ export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
             >
               {selectedSize ? "ADD TO CART - " + product.price + " zl" : "SELECT A SIZE"}
             </button>
+
+            <PopularLowReturnBadge product={product} />
 
             <Link
               href={`/products/${product.slug}`}

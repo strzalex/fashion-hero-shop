@@ -9,6 +9,7 @@ import { SizeSelector } from "@/components/size-selector";
 import { useCart } from "@/components/cart-provider";
 import { WishlistButton } from "@/components/wishlist-button";
 import { getSellerById } from "@/data/sellers";
+import { PopularLowReturnBadge } from "@/components/popular-low-return-badge";
 
 interface ProductInfoProps {
   product: Product;
@@ -171,6 +172,9 @@ export function ProductInfo({ product }: ProductInfoProps) {
       >
         {selectedSize ? "ADD TO CART - " + product.price + " zl" : "SELECT A SIZE"}
       </button>
+
+      {/* Popular & low-return badge */}
+      <PopularLowReturnBadge product={product} />
 
       {/* Shipping info */}
       <div className="flex flex-col gap-2 pt-2 border-t border-border">
