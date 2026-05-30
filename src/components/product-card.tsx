@@ -7,10 +7,13 @@ import type { Product } from "@/types";
 import { WishlistButton } from "./wishlist-button";
 import { useQuickView } from "./quick-view-provider";
 import { getSellerById } from "@/data/sellers";
+import { useState, useEffect } from "react";
 
 interface ProductCardProps {
   product: Product;
   className?: string;
+  stock?: number;
+  maxStock?: number;
 }
 
 /* Each product gets a unique gradient based on its first color hex */
@@ -22,9 +25,24 @@ function hasRealImage(src: string): boolean {
   return src.startsWith("/images/");
 }
 
-export function ProductCard({ product, className }: ProductCardProps) {
+export function ProductCard({ product, className, stock, maxStock = 100 }: ProductCardProps) {
   const firstColor = product.colors[0];
   const { openQuickView } = useQuickView();
+  const [viewers, setViewers] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (stock !== undefined) {
+      setViewers(Math.floor(Math.random() * 22) + 3);
+    }
+  }, [stock]);
+
+  const showFomo = stock !== undefined;
+  const stockRatio = showFomo ? stock / maxStock : 0;
+  const stockBarColor = stockRatio > 0.5
+    ? "bg-green-500"
+    : stockRatio > 0.2
+    ? "bg-orange-400"
+    : "bg-red-500";
   const seller = getSellerById(product.sellerId);
   const badgeLabel = product.badge === "new"
     ? "NEW"
@@ -48,11 +66,18 @@ export function ProductCard({ product, className }: ProductCardProps) {
             className="relative aspect-square overflow-hidden mb-3"
             style={{ background: productGradient(firstColor.hex) }}
           >
-            {badgeLabel && (
-              <span className="absolute top-3 left-3 text-[10px] font-medium uppercase tracking-wider bg-white/90 px-2 py-1 z-10">
-                {badgeLabel}
+            {showFomo && stock! <= 5 && (
+              <span className="absolute top-3 left-3 text-[10px] font-medium uppercase tracking-wider bg-red-600 text-white px-2 py-1 z-10">
+                Ostatnie {stock} sztuk
               </span>
             )}
+            {!showFomo || stock! > 5 ? (
+              badgeLabel && (
+                <span className="absolute top-3 left-3 text-[10px] font-medium uppercase tracking-wider bg-white/90 px-2 py-1 z-10">
+                  {badgeLabel}
+                </span>
+              )
+            ) : null}
             {showImage ? (
               <Image
                 src={imageSrc}
@@ -148,6 +173,22 @@ export function ProductCard({ product, className }: ProductCardProps) {
           </span>
         )}
       </div>
+
+      {showFomo && (
+        <>
+          <div className="mt-1.5 h-[3px] w-full bg-black/10 rounded-full overflow-hidden">
+            <div
+              className={cn("h-full rounded-full", stockBarColor)}
+              style={{ width: `${Math.min(stockRatio * 100, 100)}%` }}
+            />
+          </div>
+          {viewers !== null && (
+            <p className="mt-1 text-[11px] text-warm-gray">
+              👁 {viewers} osób ogląda teraz
+            </p>
+          )}
+        </>
+      )}
     </div>
   );
 }
