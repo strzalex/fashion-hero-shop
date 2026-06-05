@@ -89,6 +89,7 @@ function Checkbox({
 }) {
   return (
     <label className="flex items-center gap-2.5 py-1 cursor-pointer group">
+      <input type="checkbox" checked={checked} onChange={onChange} className="sr-only" />
       <span
         className={cn(
           "w-4 h-4 rounded-sm border flex items-center justify-center transition-colors flex-shrink-0",

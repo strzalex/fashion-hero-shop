@@ -6,6 +6,10 @@ export interface ProductColor {
   image: string;
 }
 
+export interface ProductSponsoredPlacement {
+  priority: number;
+}
+
 export type ShoeType =
   | "runner" | "walker" | "slip-on" | "trainer" | "flat" | "hiker" | "slide" | "loafer"
   | "sock" | "tee" | "hoodie" | "pant" | "jacket" | "cardigan" | "bag" | "beanie" | "cap" | "insole";
@@ -35,6 +39,7 @@ export interface Product {
   reviewCount: number;
   tags: string[];
   sellerId: string;
+  sponsored?: ProductSponsoredPlacement;
 }
 
 export interface Collection {

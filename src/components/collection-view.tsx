@@ -16,6 +16,65 @@ const sortLabels: Record<SortOption, string> = {
   newest: "Newest",
 };
 
+interface ListingProduct {
+  product: Product;
+  isSponsored: boolean;
+}
+
+function buildSponsoredListing(products: Product[]): ListingProduct[] {
+  if (products.length === 0) {
+    return [];
+  }
+
+  const sponsoredCandidates = products
+    .filter((product) => product.sponsored)
+    .sort((a, b) => {
+      const priorityDiff = (b.sponsored?.priority ?? 0) - (a.sponsored?.priority ?? 0);
+      return priorityDiff !== 0 ? priorityDiff : a.id.localeCompare(b.id);
+    });
+
+  if (sponsoredCandidates.length === 0) {
+    return products.map((product) => ({ product, isSponsored: false }));
+  }
+
+  const preferredSponsoredCount = Math.floor(products.length * 0.2);
+  const sponsoredCount = Math.min(
+    sponsoredCandidates.length,
+    Math.max(1, preferredSponsoredCount)
+  );
+  const selectedSponsored = sponsoredCandidates.slice(0, sponsoredCount);
+  const selectedSponsoredIds = new Set(selectedSponsored.map((product) => product.id));
+  const organicProducts = products.filter((product) => !selectedSponsoredIds.has(product.id));
+  const sponsoredSlots = new Set(
+    selectedSponsored.map((_, index) => Math.floor((index * products.length) / selectedSponsored.length))
+  );
+
+  const listing: ListingProduct[] = [];
+  let sponsoredIndex = 0;
+  let organicIndex = 0;
+
+  for (let index = 0; index < products.length; index += 1) {
+    const shouldPlaceSponsored = sponsoredSlots.has(index) && sponsoredIndex < selectedSponsored.length;
+
+    if (shouldPlaceSponsored) {
+      listing.push({ product: selectedSponsored[sponsoredIndex], isSponsored: true });
+      sponsoredIndex += 1;
+      continue;
+    }
+
+    if (organicIndex < organicProducts.length) {
+      listing.push({ product: organicProducts[organicIndex], isSponsored: false });
+      organicIndex += 1;
+      continue;
+    }
+
+    listing.push({ product: selectedSponsored[sponsoredIndex], isSponsored: true });
+    sponsoredIndex += 1;
+  }
+
+  return listing;
+}
+
 interface CollectionViewProps {
   products: Product[];
   collectionName: string;
@@ -91,6 +150,8 @@ export function CollectionView({ products, collectionName, initialSellerSlug }: 
     (materials.length > 0 ? 1 : 0) +
     (sizes.length > 0 ? 1 : 0) +
     (sellerSlugs.length > 0 ? 1 : 0);
+
+  const listingProducts = useMemo(() => buildSponsoredListing(filtered), [filtered]);
 
   function clearAll() {
     setGender("all");
@@ -245,8 +306,8 @@ export function CollectionView({ products, collectionName, initialSellerSlug }: 
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-8">
-              {filtered.map((product) => (
-                <ProductCard key={product.id} product={product} />
+              {listingProducts.map(({ product, isSponsored }) => (
+                <ProductCard key={product.id} product={product} isSponsored={isSponsored} />
               ))}
             </div>
           )}

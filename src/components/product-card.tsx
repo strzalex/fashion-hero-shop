@@ -11,6 +11,7 @@ import { getSellerById } from "@/data/sellers";
 interface ProductCardProps {
   product: Product;
   className?: string;
+  isSponsored?: boolean;
 }
 
 /* Each product gets a unique gradient based on its first color hex */
@@ -22,7 +23,7 @@ function hasRealImage(src: string): boolean {
   return src.startsWith("/images/");
 }
 
-export function ProductCard({ product, className }: ProductCardProps) {
+export function ProductCard({ product, className, isSponsored = false }: ProductCardProps) {
   const firstColor = product.colors[0];
   const { openQuickView } = useQuickView();
   const seller = getSellerById(product.sellerId);
@@ -48,10 +49,19 @@ export function ProductCard({ product, className }: ProductCardProps) {
             className="relative aspect-square overflow-hidden mb-3"
             style={{ background: productGradient(firstColor.hex) }}
           >
-            {badgeLabel && (
-              <span className="absolute top-3 left-3 text-[10px] font-medium uppercase tracking-wider bg-white/90 px-2 py-1 z-10">
-                {badgeLabel}
-              </span>
+            {(isSponsored || badgeLabel) && (
+              <div className="absolute top-3 left-3 z-10 flex flex-col gap-1">
+                {isSponsored && (
+                  <span className="bg-charcoal px-2 py-1 text-[10px] font-medium uppercase tracking-wider text-white">
+                    Wyróżnione
+                  </span>
+                )}
+                {badgeLabel && (
+                  <span className="bg-white/90 px-2 py-1 text-[10px] font-medium uppercase tracking-wider text-charcoal">
+                    {badgeLabel}
+                  </span>
+                )}
+              </div>
             )}
             {showImage ? (
               <Image

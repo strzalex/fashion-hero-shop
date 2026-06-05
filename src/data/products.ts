@@ -29,6 +29,9 @@ export const products: Product[] = [
     materials: "Upper: Recycled polyester mesh. Midsole: Sugarcane-based EVA. Outsole: Natural rubber.",
     care: "Remove insoles and laces. Machine wash cold on gentle cycle. Air dry.",
     badge: "bestseller",
+    sponsored: {
+      priority: 95,
+    },
     images: [
       "/images/products/product-1.jpg",
       "/images/products/product-10.jpg",
@@ -149,6 +152,9 @@ export const products: Product[] = [
     features: ["Merino wool terry", "Kangaroo pocket", "Ribbed cuffs", "Adjustable hood"],
     materials: "80% Merino wool, 20% nylon.",
     care: "Machine wash cold gentle cycle. Lay flat to dry.",
+    sponsored: {
+      priority: 68,
+    },
     images: ["/images/products/product-20.jpg", "/images/products/product-21.jpg"],
   },
   {
@@ -795,6 +801,9 @@ export const products: Product[] = [
     materials: "Upper: Recycled polyester mesh. Midsole: Sugarcane-based EVA. Outsole: Natural rubber.",
     care: "Remove insoles and laces. Machine wash cold on gentle cycle. Air dry.",
     badge: "bestseller",
+    sponsored: {
+      priority: 92,
+    },
     images: [
       "/images/products/product-12.jpg",
       "/images/products/product-11.jpg",
@@ -1376,6 +1385,9 @@ export const products: Product[] = [
     features: ["Oversized dimensions", "Merino wool", "Fringed edges", "Lightweight warmth"],
     materials: "100% Extra-fine Merino wool.",
     care: "Hand wash cold. Lay flat to dry.",
+    sponsored: {
+      priority: 48,
+    },
     images: [
       "/images/products/product-30.jpg",
       "/images/products/product-31.jpg",
@@ -1441,6 +1453,9 @@ export const products: Product[] = [
     materials: "Upper: Recycled polyester. Midsole: EVA foam. Outsole: Rubber.",
     care: "Machine wash cold. Air dry.",
     badge: "sale",
+    sponsored: {
+      priority: 72,
+    },
     images: [
       "/images/products/product-7.jpg",
       "/images/products/product-10.jpg",
@@ -1501,6 +1516,9 @@ export const products: Product[] = [
     materials: "55% Recycled polyester mesh, 40% nylon, 5% elastane.",
     care: "Machine wash cold. Tumble dry low.",
     badge: "new",
+    sponsored: {
+      priority: 61,
+    },
     images: ["/images/products/product-26.jpg", "/images/products/product-27.jpg"],
   },
   {
@@ -1746,6 +1764,9 @@ export const products: Product[] = [
     features: ["Max cushion foam", "Arch support", "Quick-dry strap", "Contoured footbed"],
     materials: "Strap: Recycled nylon. Sole: Nitrogen-infused foam.",
     care: "Rinse with water. Air dry.",
+    sponsored: {
+      priority: 57,
+    },
     images: [
       "/images/products/product-16.jpg",
       "/images/products/product-8.jpg",
