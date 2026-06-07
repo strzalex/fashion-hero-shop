@@ -7,6 +7,8 @@ import { CartProvider, useCart } from "./cart-provider";
 import { WishlistProvider, useWishlist } from "./wishlist-provider";
 import { QuickViewProvider } from "./quick-view-provider";
 import { AuthProvider } from "./auth-provider";
+import { ComparisonProvider } from "./comparison-provider";
+import { ComparisonBar } from "./comparison-bar";
 
 function ShellInner({ children }: { children: React.ReactNode }) {
   const { openCart, itemCount } = useCart();
@@ -18,6 +20,7 @@ function ShellInner({ children }: { children: React.ReactNode }) {
       <Header onCartOpen={openCart} cartCount={itemCount} wishlistCount={wishlistItems.length} />
       <main className="flex-1">{children}</main>
       <Footer />
+      <ComparisonBar />
     </>
   );
 }
@@ -27,9 +30,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
     <AuthProvider>
       <CartProvider>
         <WishlistProvider>
-          <QuickViewProvider>
-            <ShellInner>{children}</ShellInner>
-          </QuickViewProvider>
+          <ComparisonProvider>
+            <QuickViewProvider>
+              <ShellInner>{children}</ShellInner>
+            </QuickViewProvider>
+          </ComparisonProvider>
         </WishlistProvider>
       </CartProvider>
     </AuthProvider>

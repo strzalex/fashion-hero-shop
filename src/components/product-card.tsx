@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 import type { Product } from "@/types";
 import { WishlistButton } from "./wishlist-button";
 import { useQuickView } from "./quick-view-provider";
+import { useComparison } from "./comparison-provider";
 import { getSellerById } from "@/data/sellers";
 
 interface ProductCardProps {
@@ -25,7 +27,24 @@ function hasRealImage(src: string): boolean {
 export function ProductCard({ product, className }: ProductCardProps) {
   const firstColor = product.colors[0];
   const { openQuickView } = useQuickView();
+  const { addToComparison, removeFromComparison, isInComparison, isFull } = useComparison();
+  const [limitFlash, setLimitFlash] = useState(false);
   const seller = getSellerById(product.sellerId);
+  const inComparison = isInComparison(product.id);
+
+  function handleCompare(e: React.MouseEvent) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (inComparison) {
+      removeFromComparison(product.id);
+      return;
+    }
+    const result = addToComparison(product);
+    if (!result.success && isFull) {
+      setLimitFlash(true);
+      setTimeout(() => setLimitFlash(false), 2000);
+    }
+  }
   const badgeLabel = product.badge === "new"
     ? "NEW"
     : product.badge === "new-color"
@@ -84,17 +103,49 @@ export function ProductCard({ product, className }: ProductCardProps) {
               </div>
             )}
 
-            {/* Quick View button — desktop only, on hover */}
+            {/* Quick View + Compare buttons — desktop only, on hover */}
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 hidden md:flex z-10">
+              <button
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  openQuickView(product);
+                }}
+                className="bg-white/90 px-4 py-2 text-[10px] font-medium uppercase tracking-wider hover:bg-white whitespace-nowrap"
+              >
+                QUICK VIEW
+              </button>
+              <button
+                onClick={handleCompare}
+                className={cn(
+                  "px-3 py-2 text-[10px] font-medium uppercase tracking-wider whitespace-nowrap transition-colors",
+                  inComparison
+                    ? "bg-charcoal text-white hover:bg-charcoal/80"
+                    : "bg-white/90 hover:bg-white"
+                )}
+              >
+                {inComparison ? "✓ Added" : "Compare"}
+              </button>
+            </div>
+
+            {/* Compare button — mobile, always visible */}
             <button
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                openQuickView(product);
-              }}
-              className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-white/90 px-4 py-2 text-[10px] font-medium uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-200 hidden md:block hover:bg-white z-10"
+              onClick={handleCompare}
+              className={cn(
+                "absolute bottom-3 right-3 md:hidden text-[9px] font-medium uppercase tracking-wider px-2 py-1 z-10 transition-colors",
+                inComparison
+                  ? "bg-charcoal text-white"
+                  : "bg-white/90 text-charcoal"
+              )}
             >
-              QUICK VIEW
+              {inComparison ? "✓" : "+"}
             </button>
+
+            {limitFlash && (
+              <div className="absolute bottom-14 left-1/2 -translate-x-1/2 bg-charcoal text-white text-[10px] px-3 py-1.5 rounded whitespace-nowrap z-20">
+                Max 3 products
+              </div>
+            )}
           </div>
         </Link>
 
