@@ -3472,6 +3472,10 @@ export function getProduct(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);
 }
 
+export function getProductById(id: string): Product | undefined {
+  return products.find((p) => p.id === id);
+}
+
 export function getProductsByCollection(collectionSlug: string): Product[] {
   const categoryMap: Record<string, string> = {
     socks: "socks",

@@ -60,6 +60,24 @@ export default function AccountPage() {
         </div>
       </section>
 
+      {/* My Returns */}
+      <section className="mb-10">
+        <div className="flex items-center justify-between mb-4 pb-2 border-b border-black/10">
+          <h2 className="text-[12px] font-medium uppercase tracking-[0.8px] text-charcoal">
+            Moje zwroty
+          </h2>
+          <Link href="/account/returns" className="text-[11px] text-warm-gray underline hover:text-charcoal transition-colors">
+            Zobacz wszystkie
+          </Link>
+        </div>
+        <p className="text-[13px] text-charcoal/80">
+          Masz aktywne wnioski o zwrot.{" "}
+          <Link href="/account/returns" className="underline hover:text-charcoal transition-colors">
+            Sprawdź status i oferty sprzedawców →
+          </Link>
+        </p>
+      </section>
+
       {/* Account Details */}
       <section className="mb-10">
         <div className="flex items-center justify-between mb-4 pb-2 border-b border-black/10">
