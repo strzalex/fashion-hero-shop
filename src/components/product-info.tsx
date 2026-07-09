@@ -2,8 +2,9 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import { useFeatureFlagEnabled } from "posthog-js/react";
 import type { Product, ProductColor } from "@/types";
-import { StarIcon } from "@/components/icons";
+import { StarIcon, CheckIcon } from "@/components/icons";
 import { ColorSwatches } from "@/components/color-swatches";
 import { SizeSelector } from "@/components/size-selector";
 import { useCart } from "@/components/cart-provider";
@@ -41,7 +42,7 @@ function getStockInfo(productId: string): { inStock: boolean; lowStock: boolean;
   const quantity = (hash % 20) + 1;
   return {
     inStock: true,
-    lowStock: quantity <= 5,
+    lowStock: quantity < 5,
     quantity,
   };
 }
@@ -60,6 +61,7 @@ export function ProductInfo({ product }: ProductInfoProps) {
   const [selectedColor, setSelectedColor] = useState<ProductColor>(product.colors[0]);
   const [selectedSize, setSelectedSize] = useState<number | null>(null);
   const { addItem } = useCart();
+  const showReturnsBadge = useFeatureFlagEnabled("free-returns-badge");
 
   const stock = useMemo(() => getStockInfo(product.id), [product.id]);
   const seller = getSellerById(product.sellerId);
@@ -134,12 +136,9 @@ export function ProductInfo({ product }: ProductInfoProps) {
       {/* Stock indicator */}
       <div className="flex items-center gap-2">
         {stock.lowStock ? (
-          <>
-            <span className="inline-block w-2 h-2 rounded-full bg-amber-500" />
-            <span className="text-xs text-amber-700 font-medium">
-              Low Stock — Only {stock.quantity} left
-            </span>
-          </>
+          <span className="inline-flex items-center px-2.5 py-1 rounded-full border border-red-600 text-red-600 text-[11px] font-semibold uppercase tracking-wide">
+            Only {stock.quantity} left in stock
+          </span>
         ) : (
           <>
             <span className="inline-block w-2 h-2 rounded-full bg-green-500" />
@@ -175,6 +174,16 @@ export function ProductInfo({ product }: ProductInfoProps) {
       >
         {selectedSize ? "ADD TO CART - " + product.price + " zl" : "SELECT A SIZE"}
       </button>
+
+      {/* Free returns badge — A/B test via PostHog flag "free-returns-badge" */}
+      {showReturnsBadge && (
+        <div className="flex items-center gap-2 rounded-lg border border-green-600 bg-green-50 px-3 py-2.5">
+          <CheckIcon className="h-4 w-4 flex-shrink-0 text-green-600" />
+          <span className="text-xs font-medium text-green-700">
+            Darmowy zwrot w 30 dni
+          </span>
+        </div>
+      )}
 
       {/* Shipping info */}
       <div className="flex flex-col gap-2 pt-2 border-t border-border">
